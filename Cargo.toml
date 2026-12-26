@@ -1,6 +1,6 @@
 [package]
 name = "apicize_lib"
-version = "0.47.0"
+version = "0.47.1"
 edition = "2024"
 rust-version = "1.94"
 description = "Library supporting Apicize request dispatch, testing and serialization"
@@ -15,7 +15,6 @@ editing = []
 [dependencies]
 reqwest = { version = "^0.12.9", features = ["native-tls", "socks", "multipart"] }
 tokio = { version = "^1.41.0", features = ["macros"] }
-futures = "^0.3.29"
 serde_json = { version = "^1.0.108", features = ["preserve_order"] }
 serde = { version = "^1.0.193", features = ["derive"] }
 mime = "^0.3.17"
@@ -24,7 +23,6 @@ encoding_rs = "^0.8.33"
 serde_with = { version = "^3.16.1", features = ["base64"] }
 async-recursion = "^1.0.5"
 uuid = { version = "^1.6.1", features = ["v4"] }
-async-trait = "^0.1.75"
 v8 = "^147"
 oauth2 = { version = "^5.0.0", features = ["reqwest"] }
 tokio-util = "^0.7.10"
@@ -50,5 +48,3 @@ mockall = "^0.14.0"
 mockito = "^1.2.0"
 serial_test = "^3.1.1"
 
-[build-dependencies]
-npm_rs = "1.0.0"
