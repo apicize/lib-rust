@@ -1,5 +1,9 @@
 # Change Log
 
+## 0.47.1
+
+* Remove unused dependencies
+
 ## 0.47.0
 
 * Add support for multipart form with files
