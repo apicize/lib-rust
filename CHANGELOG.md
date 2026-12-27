@@ -1,5 +1,9 @@
 # Change Log
 
+## 0.48.0
+
+* Add Authorization property use_cert_and_proxy_for_key_validation (OAuth2 client)
+
 ## 0.47.1
 
 * Remove unused dependencies

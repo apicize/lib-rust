@@ -80,6 +80,9 @@ pub enum AuthorizationPlain {
         /// If true, OAuth credentials are sent in body instead of header
         #[serde(skip_serializing_if = "Option::is_none")]
         send_credentials_in_body: Option<bool>,
+        /// If true, the selected certificate and proxy are used when retrieving keys for token validation
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        use_cert_and_proxy_for_key_validation: Option<bool>,
         /// Validation state
         #[serde(default, skip_serializing_if = "ValidationState::is_empty")]
         validation_state: ValidationState,
@@ -198,6 +201,9 @@ pub enum AuthorizationEncryptedData {
         /// If true, OAuth credentials are sent in body instead of header
         #[serde(skip_serializing_if = "Option::is_none")]
         send_credentials_in_body: Option<bool>,
+        /// If true, the selected certificate and proxy are used when retrieving keys for token validation
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        use_cert_and_proxy_for_key_validation: Option<bool>,
     },
     /// OAuth2 PKCE flow (note, this can only be used interactively)
     #[serde(rename_all = "camelCase")]
@@ -380,6 +386,7 @@ impl EncryptableParameter for Authorization {
                 selected_certificate,
                 selected_proxy,
                 send_credentials_in_body,
+                use_cert_and_proxy_for_key_validation,
                 ..
             } => (
                 id,
@@ -393,6 +400,7 @@ impl EncryptableParameter for Authorization {
                     selected_certificate: selected_certificate.clone(),
                     selected_proxy: selected_proxy.clone(),
                     send_credentials_in_body: *send_credentials_in_body,
+                    use_cert_and_proxy_for_key_validation: *use_cert_and_proxy_for_key_validation,
                 })?,
             ),
             AuthorizationPlain::OAuth2Pkce {
@@ -479,6 +487,7 @@ impl EncryptableParameter for Authorization {
                 selected_certificate,
                 selected_proxy,
                 send_credentials_in_body,
+                use_cert_and_proxy_for_key_validation,
             } => Authorization::Plain(Box::new(AuthorizationPlain::OAuth2Client {
                 id: authorization.id.to_string(),
                 name: authorization.name.to_string(),
@@ -490,6 +499,7 @@ impl EncryptableParameter for Authorization {
                 selected_certificate,
                 selected_proxy,
                 send_credentials_in_body,
+                use_cert_and_proxy_for_key_validation,
                 validation_state: ValidationState::empty(),
                 validation_warnings: None,
                 validation_errors: None,

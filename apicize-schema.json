@@ -538,6 +538,10 @@
         "sendCredentialsInBody": {
           "type": "boolean",
           "description": "Whether to send credentials in request body instead of header"
+        },
+        "useCertAndProxyForKeyValidation": {
+          "type": "boolean",
+          "description": "Whether to use the selected certificate and proxy when retrieving keys for token validation"
         }
       }
     },

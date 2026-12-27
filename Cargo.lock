@@ -69,7 +69,7 @@ checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
 
 [[package]]
 name = "apicize_lib"
-version = "0.47.1"
+version = "0.48.0"
 dependencies = [
  "aes-gcm",
  "async-recursion",
